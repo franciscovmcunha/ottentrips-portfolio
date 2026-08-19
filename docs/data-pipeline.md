@@ -2,18 +2,11 @@
 
 ## Two ingestion paths, one destination
 
-Guest and stay data enters the system through two different paths that converge on the
-same downstream model:
-
-1. **Historical (batch)** — at onboarding, a hotel exports its guest/booking history
-   from its PMS as CSV or Excel and uploads it once. This is the only way to get a
-   hotel's pre-existing guest relationships into the system at all.
-2. **Live (continuous)** — going forward, hotels forward OTA booking-confirmation and
-   channel-manager emails to a dedicated inbox, read on a schedule and parsed for new
-   reservations, changes, and cancellations.
-
-Both paths write into the same three-layer model below, so everything downstream
-(segmentation, campaigns, dashboards) is indifferent to *how* a guest record arrived.
+Guest and stay data enters the system both as a one-time historical export at
+onboarding and as an ongoing stream of updates afterward. Both paths converge on the
+same downstream model, so everything downstream (segmentation, campaigns, dashboards)
+is indifferent to *how* or *when* a guest record arrived — only the three layers below
+care about that distinction, and only briefly.
 
 ## Bronze: preserve exactly what arrived
 

@@ -23,11 +23,3 @@ fix was structural, not a patch: build a key → *list of candidates* index inst
 key → single ID index, and when a lookup returns more than one candidate, **the pipeline
 refuses to guess.** The row is marked ambiguous, excluded from anything that would act on
 it, and counted so the ambiguity is visible rather than silent.
-
-## Proxy contact addresses
-
-Some booking sources report a masked/relay contact address instead of the guest's real
-one (a proxy address that only remains active for a limited window tied to the stay).
-These are still useful as a *deduplication signal* — they're stable enough, for that one
-window, to recognize "this is the same booking" — but are explicitly never treated as a
-durable, reusable contact channel once that window closes.

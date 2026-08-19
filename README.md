@@ -31,23 +31,18 @@ things:
 A multi-tenant backend serving four sides of the same business (hotel managers,
 guests, experience suppliers, and internal operations) on one shared identity and
 payments layer; a data platform underneath all of it that turns messy, inconsistent
-hotel exports and forwarded OTA emails into something a product can actually run
-segmentation and campaigns on; web and native apps for each side of the business; and
-a Stripe Connect integration that splits every booking and every experience purchase
-between the parties involved automatically.
+guest and booking records into something a product can actually run segmentation and
+campaigns on; web and native apps for each side of the business; and a Stripe Connect
+integration that splits every booking and every experience purchase between the
+parties involved automatically.
 
 ```mermaid
 flowchart LR
-    subgraph Sources["Sources — no PMS or OTA API available"]
-        PMS["Hotel PMS export"]
-        OTA["Forwarded OTA emails"]
-    end
     subgraph Data["Data platform"]
         Bronze[("Bronze\nraw, as received")]
         Silver[("Silver\ntyped, resolved")]
         Gold[("Gold\nsegments & marts")]
-        PMS --> Bronze
-        OTA --> Bronze
+        Sources["Guest & booking\ndata sources"] --> Bronze
         Bronze --> Silver --> Gold
     end
     subgraph Services["Service layer"]
@@ -67,18 +62,18 @@ flowchart LR
 
 ## Where the hardest engineering problem turned out to be
 
-Not the marketplace, not the payment split — the data. There's no PMS API and no OTA
-API for any of this: what actually arrives is a CSV or Excel export whose column names
-change by vendor and by language, and a stream of confirmation emails with no fixed
-schema at all. Building a pipeline that stays correct on top of that — resolving an
-unknown column layout, recognizing the same guest across five inconsistent records,
-and catching a silent failure before it quietly corrupts a segment — became the part
-of this project I spent the most design effort on, and the part I'm most glad to walk
-through. That's what most of the docs below go deep on.
+Not the marketplace, not the payment split — the data. Guest and booking records
+arrive in inconsistent shapes, with column names that change by vendor and by
+language and no fixed schema to code against up front. Building a pipeline that stays
+correct on top of that — resolving an unknown column layout, recognizing the same
+guest across inconsistent records, and catching a silent failure before it quietly
+corrupts a segment — became the part of this project I spent the most design effort
+on, and the part I'm most glad to walk through. That's what most of the docs below go
+deep on.
 
 ## Skills this project draws on
 
-- Data pipeline design for sources with no fixed schema and no API (bronze/silver/gold, dbt)
+- Data pipeline design for sources with no fixed schema (bronze/silver/gold, dbt)
 - Identity resolution and deduplication across inconsistent, multi-source records
 - Data quality gating and treating pipeline failure as a first-class, visible outcome
 - Pipeline observability on a lean budget (dead-man's-switch monitoring, free-tier tooling)
